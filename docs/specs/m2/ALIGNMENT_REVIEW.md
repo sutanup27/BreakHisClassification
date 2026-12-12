@@ -147,3 +147,27 @@ references reuse M1/M2 contracts. The original VGG study is unchanged; opt-in sc
 buckets. Oracle/gradient/checkpoint/recovery/isolation tests and fresh-process
 verification establish software behavior. Measured experiments and quality/frontier
 review remain M2.4/M2.5; this is not malignant-aware pruning or an O1/O2/O3 result.
+
+
+## Final alignment — 9 November 2026
+
+M2.1–M2.5 now satisfy the baseline/control scope: real pooled binary study,
+VGG/ResNet dependency-aware surgery, compact/scratch/random/mask/continuation
+controls, fixed recipe/budget strata, validation-only detection/CPU-latency
+frontiers, full cost disclosure and reusable parents/predictions/selected indices.
+All 36 control cases verified; 227 regressions, four focused review tests, saved-only
+tripwires, parent reloads and public control phases passed. This prepares M3/O1;
+it does not establish O1/O2/O3. Full GPU frontier is explicitly unavailable; final
+test, paired uncertainty and timing-session replication remain M5. No new approval
+gate or mandatory dataset was introduced.
+
+
+## Retained-parent completion, 30 November 2026
+
+M2 now uses the three retained pretrained baselines above 90% image accuracy. All
+36 required controls, two repeat parents and 65 separately bound CPU/CUDA points
+are verified. The current master matrix reflects both pruning architectures and
+model-specific primary seeds. Saved curves, class rates, costs, frontier and
+selected-channel/prediction/checkpoint handoff cover M2 scope. M3 starts the
+vulnerability experiments, M4 owns the proposed method, and M5 owns final held-out
+evaluation, uncertainty and repeated timing.

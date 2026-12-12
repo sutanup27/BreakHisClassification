@@ -1,8 +1,13 @@
 # M2: Dense and conventional pruning baselines
 
+**Current status: M2 complete for retained pretrained parents and matched controls.**
+The user now requires above-90% validation image accuracy before proceeding.
+See [active improvement campaign](../../research/BASELINE_IMPROVEMENT.md).
+Previous completion records refer to the archived cohort, not this new extension.
+
 Specification: **M2-BASELINES-SPEC-001**, version 1.0. Date: 8 November 2026.
-Document status: Reviewed for implementation. M2.1-M2.3 are implemented/reviewed;
-M2.4-M2.5 execution, reporting and scientific experiments remain pending.
+Document status: Complete and reviewed, 9 November 2026. M2.1–M2.5 and the bounded
+real CPU-primary baseline/control study are complete; see M2.5 and results review.
 Tracker: [README.md](README.md). Assessment: [alignment review](ALIGNMENT_REVIEW.md).
 Plan: [current roadmap](../../research/EXPERIMENT_ROADMAP.md), milestone 2.
 Scientific source: [research guide](../../research/Breast_Histopathology_Pruning_End_to_End_Research_Guide.md),
@@ -133,47 +138,46 @@ requires a populated cost estimate and explicit capacity values. This is ordinar
 resource validation, not scientific approval. Never silently launch a subset
 while describing it as the complete planned study.
 
-### 4.2 Required initial matrix
+### 4.2 Completed retained-parent matrix
 
-All fits are from random initialization unless the row explicitly inherits the
-same trained VGG parent. No ImageNet download or unequal hidden pretraining.
-ResNet18 is a dense context comparator; physical surgery is VGG-only.
+The current study uses the retained ImageNet-initialized dense parents. Physical
+channel pruning supports both custom VGG and dependency-aware ResNet18. MobileNetV3
+Small is the compact reference. All fitting and selection use the accepted pooled
+binary source and its fixed train/validation split.
 
-| Cell | Primary seed 102 | Repeat seed 103 | Incremental fitting |
-| --- | --- | --- | --- |
-| Dense VGG parent | B epochs | B epochs | Once per seed/recipe/source/split |
-| Dense ResNet18 | B epochs | Not mandatory in initial repeat | Contextual standard backbone; report budget difference |
-| Compact MobileNetV3-Small | B+F epochs | Not mandatory in initial repeat | Practical dense alternative; full-lifecycle epoch allowance |
-| Uniform L1 channels + recovery | Each ratio | Fixed repeat ratio | F epochs from bound parent's pruned weights |
-| Random channels at identical layer widths + recovery | Each ratio | Fixed repeat ratio | F epochs; matching realized widths/MACs, different retained IDs |
-| Narrow VGG from scratch | Each L1 width vector | Fixed repeat ratio's width vector | B+F epochs, all parameters and BN state fresh |
-| L1 masked weights + recovery | Each ratio | Fixed repeat ratio | F epochs; nominal ratio is a mask control, not matched structural cost |
-| Dense continuation | Once per seed | Once | F epochs from exactly the same selected parent |
+| Family | Primary seed | Repeat seed | B | Selected primary epoch |
+| --- | ---: | ---: | ---: | ---: |
+| Custom VGG | 102 | 103 | 35 | 6 |
+| ResNet18 | 103 | 102 | 20 | 3 |
+| MobileNetV3 Small | 102 | Context reference | 30 | 3 |
 
-Cell counts: primary seed = 3 dense references + 12 ratio/control fits + 1 dense
-continuation; repeat seed = 1 parent + 4 fixed-ratio controls + 1 continuation.
-This is 16 primary-seed fits plus 6 repeat-seed fits = **22 fitting jobs** for one
-recipe per family, excluding pilot/alternative recipes/retries. Count actual
-recipe-development fits additionally; reuse selected parents instead of charging
-another fit when beginning candidate jobs. Pruned-before-recovery reports require
-inference but are not additional fitting jobs. The primary grid is descriptive;
-do not compare equal percentages as if they were equal physical compute/latency.
+For VGG and ResNet18, the primary seed runs 25%, 50% and 75% ratios. The repeat
+seed runs 50% only. Both seeds run dense continuation once.
 
-All ranking/selection uses development data only. Fixed ratios may be infeasible
-or slower; retain their records. A two-recipe cap is an equal opportunity per
-model family, not evidence that arbitrary defaults are strong. Try the second
-recipe only under the declared resource/quality rule, before candidate comparison;
-choose on validation group BA, lower validation loss, then earlier recipe order.
-Freeze the chosen recipe per family before its control matrix. Record differences
-across families rather than forcing a misleading matched-recipe table.
+| Control | Per-family primary cases | Per-family repeat cases | Fitting allowance |
+| --- | ---: | ---: | --- |
+| L1 channel pruning | 3 | 1 | F=10 |
+| Random channels with matched widths | 3 | 1 | F=10; ranking seed 202 |
+| L1 weight masks | 3 | 1 | F=10 |
+| Matched narrow scratch | 3 | 1 | B+F, fresh weights and BN state |
+| Dense continuation | 1 | 1 | F=10 |
 
-Use train/validation curves, best epoch versus B, absolute sensitivity/specificity,
-training versus validation loss and observed optimizer behavior to assess strength.
-No invented accuracy target or clinical margin. If still improving at budget end,
-or optimization fails, record `undertrained`/`unstable` and keep the scientific
-acceptance incomplete. A larger B/new recipe is an explicit bounded replan, not
-exact resume with a changed schedule. The fixed B/F numbers are adjustable pilot
-starting values; they must be frozen for each scientific matrix revision.
+There are 18 controls per architecture and 36 overall. Three retained primary
+parents plus two repeat parents give 41 unique runs. The 24 pruning cases each
+also retain a before-recovery report, giving 65 evaluation points. CPU and CUDA
+profiles are separately bound to every point.
+
+Freeze each retained checkpoint and recipe before its controls. Child pruning and
+continuation inherit that seed's parent. Scratch shares the family's optimizer
+recipe with a fresh numerical state and the L1-derived architecture. Its recipe
+is a controlled comparison without an independent scratch hyperparameter search.
+Costs include shared parent work and scratch topology discovery explicitly.
+
+The user-specified dense baseline target is above 90% validation image accuracy.
+The retained primaries meet it. Sensitivity, specificity, group rates and curves
+remain visible for every candidate. The selection rule for this cohort is image
+accuracy. Earlier group-balanced selection and smaller matrices belong to the
+chronological implementation history. Final test evaluation belongs to M5.
 
 ### 4.3 Experiment config-2 extension (M2.2-M2.3 implemented)
 
@@ -185,7 +189,7 @@ schema-1 configs never acquire guessed initialization semantics.
 | --- | --- |
 | `kind` | `standard`, `prune_from_parent`, `dense_continue`, `narrow_scratch` |
 | `parent_selection` | null or path to completed parent `development/selection.json`; binds its designated dense checkpoint |
-| `channels` | null or eight positive integer VGG widths; fresh topology only |
+| `channels` | null, eight positive VGG widths, or a validated ResNet18 width specification; fresh topology only |
 | `topology_checkpoint` | null or verified L1-pruned checkpoint defining those widths; numeric weights must not initialize scratch |
 | `ranking` | null, `l1` or `random`; random allowed only for channel pruning |
 | `ranking_seed` | null or uint32; required for random ranking only |
@@ -472,3 +476,33 @@ keeps the original VGG controls. Separate architecture cost buckets and strict
 phase/budget rules apply. Existing earlier references to residual surgery being
 out of scope describe the original VGG package, not this accepted extension.
 Real fitting/profiling and empirical control comparisons remain M2.4/M2.5 work.
+
+
+### Active 9 November model-specific training amendment
+
+The user requested optimizer/LR/epoch settings suited to each model, bounded
+reruns for weak validation results and a parameter/outcome ledger. The active
+[recipe revision](../../research/M2_TRAINING_RECIPES.md) supersedes common B/LR
+assumptions for future fits. The original fixed-recipe cohort stays preserved and
+explicitly partial. New choices are selected on validation-only data under the
+registered recipe-screen policy; M1 epoch selection and the held-out split remain
+unchanged. Full ratios/seeds/control types remain required. Each revised family
+uses fixed F=10 for all recovery/continuation controls and selected B+F for scratch.
+Cross-family budgets are contextual, while within-family comparisons stay matched.
+Automatic eight-hour sessions include one-hour rests under a 48h ceiling. Real
+completion is checked from saved cases; weak-model flags remain visible for M2.5.
+
+
+### M2 completion review — 9 November 2026
+
+All 15 requirement owners and 22 acceptance cases have implementation/experiment
+evidence across the package. M2.5 verifies 36 controls/72 saved evaluation points,
+matched/contextual CPU frontiers, actual curve/class-rate review and M3 handoff.
+Earlier pending statements are chronological. GPU coverage is incomplete and not
+represented as a completed GPU frontier. Final test and research novelty remain
+M3–M5. See [M2.5 evidence](M2_5_FRONTIER_HANDOFF.md#progress-evidence).
+
+
+## Retained-parent M2 completion
+
+The retained pretrained parents and all 36 matched controls completed. Primary seeds are VGG 102 and ResNet18 103; the other seed repeats the 50% setting. The study uses F=10 recovery and B+F scratch training. Saved CPU frontiers, separate CUDA profiles, curve/seed review and hashed M3 handoff are verified. All three selected dense baselines exceed 90% validation image accuracy. VGG and MobileNet specificity remains below 80% and is recorded as a limitation. Final test evaluation and uncertainty analysis remain M5. Evidence is in artifacts/baselines/m2-retained-parent-controls-20261129/development/m2_review_completion.json.

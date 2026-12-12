@@ -9,6 +9,8 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = [
+    ('baseline-improvement', ROOT / 'docs/research/BASELINE_IMPROVEMENT.md', 'Active baseline improvement'),
+    ('m2-review', ROOT / 'docs/research/M2_RESULTS_REVIEW.md', 'M2 results and frontier review'),
     ('readme', ROOT / 'README.md', 'User guide'),
     ('experiments', ROOT / 'docs/guides/EXPERIMENTS.md', 'Run and compare experiments'),
     ('experiment-config', ROOT / 'docs/guides/EXPERIMENT_CONFIG.md', 'Experiment configuration'),

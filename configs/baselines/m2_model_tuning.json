@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "study_id": "m2-model-tuning-20261109",
+  "reference_study": "m2-real-resnet-20261108",
+  "session_hours": 8,
+  "total_wall_hours": 48,
+  "primary_seed": 102,
+  "repeat_seed": 103,
+  "ranking_seed": 202,
+  "ratios": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "repeat_ratio": 0.5,
+  "quality": {
+    "minimum_image_accuracy_percent": null,
+    "minimum_image_balanced_accuracy": 0.8,
+    "minimum_sensitivity": 0.85,
+    "minimum_specificity": 0.75,
+    "minimum_group_balanced_accuracy": 0.9
+  },
+  "selection_policy": "eligible-first / group-balanced-accuracy / image-balanced-accuracy / lower-validation-loss / earlier-trial",
+  "maximum_new_trials_per_model": 2,
+  "recovery_epochs": {
+    "vgg": 10,
+    "resnet18": 10
+  },
+  "trials": {
+    "vgg": [
+      {
+        "optimizer": "adam",
+        "learning_rate": 0.0003,
+        "weight_decay": 0.0005,
+        "scheduler": "cosine",
+        "epochs": 30
+      },
+      {
+        "optimizer": "sgd",
+        "learning_rate": 0.01,
+        "weight_decay": 0.0005,
+        "scheduler": "cosine",
+        "epochs": 40
+      }
+    ],
+    "resnet18": [
+      {
+        "optimizer": "sgd",
+        "learning_rate": 0.01,
+        "weight_decay": 0.0001,
+        "scheduler": "cosine",
+        "epochs": 40
+      },
+      {
+        "optimizer": "adam",
+        "learning_rate": 0.0003,
+        "weight_decay": 0.0005,
+        "scheduler": "cosine",
+        "epochs": 35
+      }
+    ],
+    "mobilenet_v3_small": [
+      {
+        "optimizer": "adam",
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "scheduler": "cosine",
+        "epochs": 40
+      },
+      {
+        "optimizer": "sgd",
+        "learning_rate": 0.01,
+        "weight_decay": 0.0001,
+        "scheduler": "cosine",
+        "epochs": 50
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/pytorch/vision/blob/main/references/classification/README.md",
+    "https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html",
+    "https://www.inf.ufpr.br/lesoliveira/download/TBME-00608-2015-R2-preprint.pdf"
+  ],
+  "notes": [
+    "Project screening thresholds, not clinical requirements or literature-equivalent targets.",
+    "One new trial per family; second trial only if best eligible baseline is still inadequate or improving at budget end. Maximum two new trials per family.",
+    "Random initialization remains the primary policy. No transfer-learning weights, class weighting, split or test-based tuning introduced.",
+    "New recovery allowance is ten epochs for every matched pruning/continuation control within a family; scratch receives selected parent allowance plus ten.",
+    "A revised cohort preserves the full ratio/seed matrix. Reference-study results remain visible as an earlier fixed-recipe cohort."
+  ]
+}

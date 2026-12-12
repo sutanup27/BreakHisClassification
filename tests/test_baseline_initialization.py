@@ -130,7 +130,8 @@ class InitializationTests(unittest.TestCase):
             loaded.eval(); self.assertTrue(torch.allclose(expected,loaded(inputs),atol=1e-6,rtol=1e-5))
             self.assertEqual(payload['classes'],['benign','malignant'])
             self.assertEqual(loaded.classifier[-1].out_features,2)
-            with self.assertRaises(ValueError): c.create_model('mobilenet_v3_small',pretrained=True)
+            # Pretraining is now explicitly supported; random initialization must
+            # still use no downloaded weights (the enclosing download tripwire).
 
     def test_t07_compact_high_level_standard_development_and_final(self):
         self.config['training']['model']='mobilenet_v3_small'; self.v2()

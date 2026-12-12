@@ -67,7 +67,11 @@ def load_config(path, *, seed=None, device=None):
         data[key] = str((location if location.is_absolute() else path.parent/location).resolve())
     training = config['training']
     exact(training, {'model','epochs','batch_size','num_workers','device','seed','deterministic',
-        'learning_rate','optimizer','weight_decay','scheduler','selection_metric','cpu_threads'}, 'training')
+        'learning_rate','optimizer','weight_decay','scheduler','selection_metric','cpu_threads'} | ({'pretrained'} if 'pretrained' in training else set()), 'training')
+    if 'pretrained' in training:
+        if version!=2 or type(training['pretrained']) is not bool:raise ValueError('Pretrained requires schema 2 and boolean flag')
+        if training['pretrained'] and (config['baseline']['kind']!='standard' or config['pruning'] is not None):
+            raise ValueError('Pretrained initialization is only for a fresh standard dense baseline')
     if seed is not None: training['seed'] = seed
     if device is not None: training['device'] = device
     for field in ('epochs','batch_size','cpu_threads'): integer(training[field], 1, field)

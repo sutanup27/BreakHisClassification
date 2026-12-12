@@ -3,10 +3,9 @@
 Progress and next actions: [milestone tracker](MILESTONE_TRACKER.md).
 Milestone 1 development contract: [master spec and package tracker](../specs/m1/README.md).
 Milestone 2 baseline/control contract: [master spec and package tracker](../specs/m2/README.md);
-specifications reviewed; M2.1 planning and M2.2 initialization/compact support
-implemented, later pruning-control execution and scientific experiments pending.
+all five packages complete, including the updated baseline/control experiments.
 
-Active implementation path, updated 8 November 2026. Use the five milestones
+Active implementation path, updated 12 December 2026. Use the five milestones
 below for the current research project.
 
 The research objective remains studying classification quality and efficiency
@@ -16,27 +15,32 @@ This plan simplifies the workflow, not the scientific questions or evidence.
 | Milestone | Deliverable | Current implementation status | Acceptance |
 | --- | --- | --- | --- |
 | 1. Reproducible experiment foundation | Config-driven runs, saved group-separated splits, leakage checks, histories, predictions, metrics and explicit resume | Complete; all five M1 packages reviewed | Repeatable setup/run/evaluate/compare workflow; scientific quality remains separate. |
-| 2. Dense and conventional pruning baselines | Competitive dense model, conventional pruning, compact/scratch controls and matched training budgets | M2.1-M2.2 planning/initialization implemented; full controls and trained baselines pending | Establish the development-set detection/latency frontier and measured costs. |
-| 3. Malignant-group vulnerability analysis (O1) | Controlled channel-removal probes, per-group damage and stability across fits | Not implemented | Determine whether conventional importance hides concentrated malignant-group harm. |
-| 4. Proposed method and decisive comparisons (O2) | Group-balanced vulnerability-aware pruning; selection-only, malignant-weighted and established competitors; targeted ablations | Not implemented | Isolate any improvement attributable to the proposed mechanism, or report a negative finding. |
-| 5. Final validation and reporting (O3) | Selected seeds/folds, paired uncertainty, repeated CPU/GPU timing, feasible replication and research tables/plots | Basic reporting available; research validation pending | Freeze development choices before final evaluation and bound claims to the evidence. |
+| 2. Dense and conventional pruning baselines | Competitive dense model, conventional pruning, compact/scratch controls and matched training budgets | Complete; updated frozen parents, 36 controls and 66 CPU/GPU evaluation points | Establish the development-set detection/latency frontier and measured costs. |
+| 3. Malignant-group vulnerability analysis (O1) | Controlled channel-removal probes, per-group damage and stability across fits | Complete exploratory pilot; 96 output-ablation probes, findings and limitations reported | Determine whether conventional importance hides concentrated malignant-group harm. |
+| 4. Proposed method and decisive comparisons (O2) | Group-balanced vulnerability-aware pruning; selection-only, malignant-weighted and established competitors; targeted ablations | Complete bounded study; M4.1–M4.6 verified, 40 comparison cells and 10 recovery fits | No repeatable proposed-method advantage established; infeasibility and comparator adaptations reported. |
+| 5. Final validation and reporting (O3) | Frozen final evaluation, paired uncertainty, repeated CPU/GPU timing, feasible robustness and research tables/plots | Complete single-split pilot; M5.1–M5.6 verified for 22 models and three timing sessions | Test metrics and uncertainty reported without retuning; no repeatable proposed-method advantage; extra folds/external replication not performed. |
 
 ## Immediate experiment checklist
 
 - [x] Prepare/reuse the real dataset split and inspect class/group support (40X).
 - [x] Run and inspect a real-data one-epoch baseline execution check (40X).
-- [ ] Run a sufficiently trained dense baseline; inspect convergence.
-- [ ] Run fixed pruning variants and an equal-total-budget dense control.
-- [ ] Repeat selected configurations with prespecified seeds.
-- [ ] Review paired comparisons without tuning on the held-out test outcomes.
-- [ ] Implement/test the proposed research mechanism and necessary controls.
-- [ ] Add uncertainty, plots and any feasible additional folds; complete literature
-  comparisons and write conclusions within measured evidence.
+- [x] Run a sufficiently trained dense baseline; inspect convergence.
+- [x] Run fixed pruning variants and an equal-total-budget dense control.
+- [x] Repeat selected configurations with prespecified seeds.
+- [x] Review paired development comparisons without tuning on the held-out test outcomes.
+- [x] Implement/test the proposed research mechanism and necessary controls.
+- [x] Add paired uncertainty, final plots and conclusions within measured evidence;
+  assess existing seed/subgroup robustness. Additional folds and external
+  replication are explicitly outside the completed single-split pilot scope.
 
 Use [the experiment guide](../guides/EXPERIMENTS.md) and [config reference](../guides/EXPERIMENT_CONFIG.md).
-Threshold calibration, constrained search, additional grouped folds, the proposed
-method and research conclusions remain explicit work. Keep the workflow simple;
-implement these as experiment/analysis capabilities rather than approval gates.
+M4 constrained search and development comparisons are complete; see the
+[M4 results review](M4_RESULTS_REVIEW.md). [M5 final evaluation](M5_RESULTS_REVIEW.md)
+is complete: the frozen test set has been evaluated, paired uncertainty and
+three timing sessions audited, and the negative mechanism finding reported.
+No configurations were replaced using test outcomes. Extra folds and external
+replication remain unperformed; any future method development requires a new
+evaluation design. Keep the workflow simple.
 
 ## Implementation verification
 

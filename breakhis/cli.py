@@ -92,7 +92,7 @@ def main(argv=None):
             command.add_argument('--resume', type=Path, help='Restore a completed-epoch checkpoint and its optimizer/scheduler/RNG state')
         if name == 'train':
             command.add_argument('--model', choices=['vgg', 'resnet', 'resnet18', 'mobilenet_v3_small'])
-            command.add_argument('--pretrained', action='store_true', help='Initialize ResNet with downloaded pretrained weights')
+            command.add_argument('--pretrained', action='store_true', help='Initialize a fresh model with ImageNet weights (custom VGG uses a feature adapter)')
         else:
             command.add_argument('--checkpoint', type=Path, required=name != 'finetune')
         if name == 'evaluate':
@@ -189,8 +189,6 @@ def main(argv=None):
             args.model = args.model or previous.get('model', 'vgg')
             if resume and args.model != payload['architecture']:
                 raise ValueError('Resume model differs from the saved architecture')
-            if args.model=='mobilenet_v3_small' and args.pretrained:
-                raise ValueError('Compact baseline uses random initialization; pretrained weights are unsupported')
             if resume and args.pretrained:
                 raise ValueError('--pretrained initializes a new model and cannot be used with --resume')
         if args.command == 'prune' and not 0 <= args.sparsity <= 1:

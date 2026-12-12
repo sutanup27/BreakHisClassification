@@ -7,6 +7,10 @@ For normal use, read [Run and compare experiments](guides/EXPERIMENTS.md),
 then the [configuration reference](guides/EXPERIMENT_CONFIG.md). The active
 implementation path is [five practical milestones](research/EXPERIMENT_ROADMAP.md).
 
+For the M4 comparison study, use the [M4 run and verification guide](guides/M4_EXPERIMENTS.md).
+Its dynamic-topology models and study reports live in the parent `experiment`
+directory; the existing results dashboard continues to describe its registered M2 runs.
+
 ```text
 docs/
   README.md                # This map
@@ -44,3 +48,18 @@ For the requested additional architecture, see the [ResNet18 dependency-aware
 channel-pruning implementation and test spec](specs/m2/RESNET18_CHANNEL_PRUNING_SPEC.md).
 ResNet18 physical channel support is now implemented alongside VGG; measured
 scientific baseline experiments remain pending.
+
+
+For exact training parameters and outcomes by model/context, open the
+[training configuration ledger](training_configurations.html) or its
+[complete CSV](training_configurations.csv). The [active recipe rationale](research/M2_TRAINING_RECIPES.md)
+links Internet sources and explains the bounded validation-only search.
+
+
+[M2 baseline results and frontier review](research/M2_RESULTS_REVIEW.md): verified validation-only CPU-primary comparisons, learning-curve review and M3 handoff.
+
+[M5 final results and research conclusions](research/M5_RESULTS_REVIEW.md): all six
+final-validation steps verified, 22 frozen models, paired group uncertainty and
+three CPU/GPU timing sessions. [Progress and commands](research/M5_PROGRESS.md)
+explain reproduction. The test set has been evaluated; no test-driven retuning
+was performed. Additional folds and external replication are not included.

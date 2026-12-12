@@ -13,7 +13,12 @@ from .models.vgg import VGG
 
 def create_model(architecture, classes=2, pretrained=False, channels=None):
     if architecture == 'vgg':
-        return VGG(classes=classes, channels=channels)
+        model = VGG(classes=classes, channels=channels)
+        if pretrained:
+            if channels is not None: raise ValueError('Narrow VGG cannot initialize pretrained weights')
+            from .pretrained import initialize_vgg_features
+            initialize_vgg_features(model)
+        return model
     if architecture in ('resnet', 'resnet18'):
         if channels is not None:
             if pretrained: raise ValueError('Narrow ResNet cannot initialize pretrained weights')
@@ -25,9 +30,8 @@ def create_model(architecture, classes=2, pretrained=False, channels=None):
         return model
     if channels is not None: raise ValueError('Channel topology is unsupported for this architecture')
     if architecture == 'mobilenet_v3_small':
-        if pretrained: raise ValueError('Compact baseline uses random initialization; pretrained weights are unsupported')
         from torchvision.models import mobilenet_v3_small
-        model = mobilenet_v3_small(weights=None)
+        model = mobilenet_v3_small(weights='IMAGENET1K_V1' if pretrained else None)
         model.classifier[-1] = nn.Linear(model.classifier[-1].in_features, classes)
         return model
     raise ValueError(f'Unsupported architecture: {architecture}')

@@ -500,3 +500,78 @@ It only corrects failed pre-fit accounting with positive evidence and keeps all
 failed attempt wall time. It does not clear unknown partial training, alter a
 completed job or fabricate a recovery boundary. The running study remains frozen;
 operational helpers do not change its models/data/training source.
+
+
+## Readable report names and complete metrics
+
+The results page labels each saved report with model, stage (Pilot/Main study/
+Verification/Execution check), treatment, model role, magnification, fitting seed,
+and evaluation phase/split. The original immutable run ID is shown in its identity
+section; readable IDs add a stable suffix for distinct recipes/runs. The table
+also shows actual optimizer/schedule/LR settings. Existing experiment directories,
+checkpoints and recovery bindings are not renamed by presentation changes.
+
+Roles are contextual: a dense reference before pruning is different from the
+pruned model before recovery, recovered model, continued dense model, scratch-
+trained narrow model and compact baseline. A pipeline name containing channel
+pruning does not mean every role within that experiment has been pruned.
+
+Each selected report exposes all recorded image, primary equal-magnification group,
+secondary equal-image group and per-class/macro/weighted scores, confusion matrices,
+CPU/GPU latency statistics and raw samples, throughput/MACs/FLOPs, parameter/storage/
+sparsity fields, child epoch history, actual resource attempts and study/lifecycle
+budgets. Configuration, aggregation/protocol, source hashes and complete raw fields
+are expandable; a full JSON bundle is downloadable. Original per-image predictions
+and probabilities are linked separately. GPU values require a matching checkpoint
+hash and split; no pilot GPU timing is borrowed for a different main/pruned model.
+Unmeasured metrics remain explicitly unavailable; no AUC, confidence interval or
+statistical result is invented. Rebuild using `python tools/build_results.py`.
+
+
+## Retained-parent M2 study
+
+Study m2-retained-parent-controls-20261129 is complete. It uses the three retained
+pretrained baselines and executes 36 matched controls plus two repeat parents.
+VGG uses primary seed 102 and ResNet18 uses primary seed 103; each other seed
+repeats 50% pruning. Recovery is F=10 and scratch receives B+F.
+
+The [baseline guide](../research/BASELINE_IMPROVEMENT.md) describes initialization
+and reproducible retained configurations. The [configuration ledger](../training_configurations.html)
+records all current fitting parameters and outcomes. The saved M3 handoff binds
+parents, predictions, selected channels, topology and costs.
+
+The study entry point is tools/complete_m2.py. Completed runs are verified on
+resume; fitting uses the normal run_experiment workflow. Checkpoints and resolved
+configs retain individual run IDs. Sessions allow eight hours and a one-hour rest.
+
+## M2.5: Review saved baselines and prepare M3
+
+After the model-specific campaign finishes, run:
+
+```powershell
+.\.venv313\Scripts\python.exe tools/review_m2.py --study-directory artifacts/baselines/m2-retained-parent-controls-20261129
+```
+
+This command verifies saved development artifacts and hashes. It does not train,
+construct a model, open images or run inference. Changed artifacts, incomplete
+controls, mixed data/timing policies or hidden within-family recipe differences
+refuse. Cross-family recipes and epoch budgets remain contextual comparisons.
+
+Outputs in the study's `development/` directory:
+
+| File | Use |
+| --- | --- |
+| `baselines.json` / `baselines.csv` | All verified points, declared recipes/budgets, shared/incremental/lifecycle costs and diagnostics |
+| `frontier.json` / `frontier.svg` | Sensitivity/specificity/CPU-latency dominance; ties and negative gains retained |
+| `quality_review.md` | Selected/last learning losses, baseline strength, full controls and limitations |
+| `m3_handoff.json` | Immutable parent/prediction/manifest references, channel selections, widths and costs |
+| `m2_review_completion.json` | Output hashes and verified coverage |
+
+CPU is the primary measured deployment profile. All 65 evaluation points have
+separately bound CUDA profiles in gpu_profiles.json. The descriptive frontier
+uses CPU latency. Final test inference and repeated-session uncertainty remain M5. M3 should verify handoff hashes before loading
+parents and use validation predictions/group IDs for vulnerability analysis.
+
+A separate public generated-image check runs all control types in fresh processes:
+`python tools/smoke_m2_controls.py`. It writes its own `artifacts/m25-smoke-*`
+logs and summary. Its scores are software checks, never research results.

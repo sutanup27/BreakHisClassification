@@ -183,3 +183,8 @@ Use the actual parent-bound L1 topology's `architecture_config.resnet_channels`,
 not a hand-guessed width list. VGG keeps its existing eight-int list. New ResNet
 pruning checkpoints also retain BN epsilon/momentum under channel metadata;
 width-only scratch starts with fresh canonical BN state.
+
+
+## Pretrained dense baselines
+
+Schema 2 optionally accepts training.pretrained=true for a fresh standard dense baseline. Omission retains random initialization. Pruning, scratch and continuation use their declared fresh/parent initialization instead. Actual resume restores saved weights and numerical state; it never reapplies ImageNet initialization. See [baseline improvement](../research/BASELINE_IMPROVEMENT.md).

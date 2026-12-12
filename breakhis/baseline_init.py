@@ -64,7 +64,8 @@ def fit_contract(config,manifest_sha256):
         architecture=t['model'].replace('resnet18','resnet'),seed=t['seed'],learning_rate=t['learning_rate'],optimizer_name=t['optimizer'],
         weight_decay=t['weight_decay'],scheduler_name=t['scheduler'],selection_metric=t['selection_metric'],
         batch_size=t['batch_size'],deterministic=t['deterministic'],manifest_sha256=manifest_sha256,
-        source=config['data']['source'],magnification=config['data']['magnification'],preprocessing=e.PREPROCESSING)
+        source=config['data']['source'],magnification=config['data']['magnification'],preprocessing=e.PREPROCESSING,
+        **({'pretrained':True} if t.get('pretrained') else {}))
 
 
 def inspect_initialization(config,manifest_sha256):
@@ -207,7 +208,7 @@ def verify_cli(record,config,metadata,*,resume=False,input_path=None):
             raise ValueError('Pruning command differs from frozen parent/ranking/ratio')
         return
     command='finetune' if record['kind'] in ('dense_continue','prune_from_parent') else 'train'
-    if config['command']!=command or config.get('pretrained',False): raise ValueError('Initialization command/pretraining differs')
+    if config['command']!=command or config.get('pretrained',False)!=record['contract'].get('pretrained',False): raise ValueError('Initialization command/pretraining differs')
     if not resume and shared:
         from .checkpoints import read_checkpoint
         verify_pruned(record,read_checkpoint(input_path))
@@ -221,7 +222,7 @@ def fresh_model(record,classes,device):
     if record['kind']=='prune_from_parent': raise ValueError('Parent pruning uses bound prune/finetune commands, not a fresh model')
     if record['kind']=='dense_continue': return load_checkpoint(parent_path(record),device)[0]
     options={'channels':record['channels']} if record['kind']=='narrow_scratch' else {}
-    return create_model(record['contract']['architecture'],classes=classes,pretrained=False,**options).to(device)
+    return create_model(record['contract']['architecture'],classes=classes,pretrained=record['contract'].get('pretrained',False),**options).to(device)
 
 
 def budget_summary(config,record,histories):

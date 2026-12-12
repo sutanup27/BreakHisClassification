@@ -120,6 +120,7 @@ def run_development(config_file, *, run_id=None, resume=False, seed=None, device
         '--weight-decay',str(training['weight_decay']),'--scheduler',training['scheduler'],
         '--seed',str(training['seed']),'--selection-metric',training['selection_metric']]
     if config.get('baseline'): fit += ['--initialization',str(run/'initialization.json')]
+    if training.get('pretrained'):fit += ['--pretrained']
     try:
         state.update(status='running',active_phase='development')
         state.pop('error',None); phase.update(status='running',started_at=now()); phase.pop('error',None); save()

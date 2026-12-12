@@ -1,6 +1,6 @@
 # M2.4: Cost pilot and real baseline execution
 
-Implementation status: Tested. Real experiment status: In progress (six pilots complete; main fitting running). Depends on: M2.1-M2.3.
+Implementation status: Reviewed. Current retained-pretrained-parent experiment status: Complete; 36/36 controls and both repeat parents verified. Earlier completion evidence below describes the previous study. Depends on: M2.1-M2.3.
 Master: [M2_SPEC.md](M2_SPEC.md), sections 4.1-4.4, 5-6 and 9.
 Owns: M2-R10, M2-R11, M2-R12. Acceptance: M2-T14-M2-T18.
 Progress: [tracker](README.md).
@@ -138,3 +138,29 @@ persistent M1 stage ledger prove no fit command ever began. It appends a cost
 correction, retains all failed outer wall time, and never fabricates training
 history/checkpoints or clears unknown partial training. Core frozen fitting/study
 source stayed unchanged during these operational tool improvements.
+
+
+## 9 November model-specific recipe revision
+
+User requested broader per-model epochs/LR/optimizer search and configuration
+tracking. The old queue was paused at a clean job boundary; it remains an intact
+earlier-cohort record, not retrospectively relabeled complete. The active
+`m2-model-tuning-20261109` controller uses unchanged M1 fitting code with frozen
+core/controller/policy/manifest hashes. Its bounded per-model candidates, cited
+source rationale, selection rules, full parameter/outcome ledger and F=10 matched
+cohort are documented in [M2 training recipes](../../research/M2_TRAINING_RECIPES.md).
+All required primary/repeat ratios and control kinds remain included. Five focused
+controller cases passed, including a real generated-image child fit, immutable
+reuse, quality triage, session headroom and hand-counted 38-fit revised-control
+matrix (including repeat parents). Budget is measured conservatively before fits;
+actual scientific M2.4 completion is still pending. No held-out test tuning.
+
+<!-- M2_RECIPE_EXECUTION_STATUS -->
+
+## Automated model-specific M2.4 execution audit
+
+30 November 2026 02:32 IST. **Execution complete; M2.5 quality/frontier review complete.**
+
+36 / 36 required matched control cases verified, with selected primary parents and repeat-parent lineage. Primary screening checks passed: True. Unknown cost records: 0. This records real validation-only execution, not test generalization or research superiority. Source: `artifacts/baselines/m2-retained-parent-controls-20261129/development/completion.json`.
+
+<!-- END_M2_RECIPE_EXECUTION_STATUS -->

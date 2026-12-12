@@ -4,6 +4,15 @@ This project trains PyTorch models to classify breast histology images as **beni
 
 ## Start here
 
+Browse the [organized experiments](../experiment/INDEX.md) for saved configurations,
+validation results and encoded model filenames. Each experiment has its own directory
+beside the dataset and codebase. For example, `bh-bin-all-vgg-l1ch-p050-s102-c…`
+identifies binary BreaKHis, pooled magnifications, VGG, L1 channel pruning at 50%,
+seed 102 and a configuration/run identifier. Model files are hardlinks to the
+original checkpoints, preserving existing evaluation references without duplicating weights.
+Rebuild this view with `python tools/organize_experiments.py`; the standard
+`python tools/build_results.py` command also refreshes it.
+
 **Recommended workflow:** [run and compare experiments](docs/guides/EXPERIMENTS.md).
 Use one saved config per experiment. The runner defaults to development and
 exports validation results. Compare saved development results, then explicitly
@@ -567,3 +576,38 @@ Provisional total allowance: three sessions (24h), 50 maximum planned jobs. Scie
 matrix completion and quality review remain in progress. See [session/progress
 instructions](docs/guides/EXPERIMENTS.md#m24-real-study-execution-and-rest-between-sessions)
 and refresh the [results dashboard](docs/results.html) for completed real reports.
+
+
+Results now use readable experiment labels: **model / study stage / treatment /
+model role / magnification / seed / phase and split**. For example,
+`ResNet18 / Pilot / Dense baseline / Dense reference / 40X / S102 / Validation`.
+Original run IDs remain linked for reproducibility. Dense references before pruning,
+pruned-before-recovery, recovered, continued-dense, narrow-scratch and compact
+models have distinct role labels. CPU/GPU latency columns are separate.
+
+Select a report to browse every saved image/group/per-class metric, confusion
+matrix, latency distribution/sample, size/sparsity measurement, fitting history,
+resource attempt, study budget and configuration/provenance field. Expand its
+sections or download the complete metrics JSON bundle. GPU profiles attach only
+to the exact matching checkpoint and split; missing measurements say Not recorded.
+Per-image predictions/probabilities link to their original local JSON file.
+
+
+### Model-specific training configurations
+
+The active M2.4 revision now searches model-specific optimizer/LR/epoch recipes
+using validation data and a bounded retry policy. See [recipe rationale and
+sources](docs/research/M2_TRAINING_RECIPES.md), the [configuration/outcome ledger](docs/training_configurations.html)
+and [complete configuration CSV](docs/training_configurations.csv). All prior
+results, failed proposals and selected settings remain attributable. The worker
+keeps the eight-hour continuous-session limit and runs a new matched cohort with
+F=10 after freezing selected per-model recipes. M2.4 is still in progress.
+
+
+[M2 baseline results and frontier review](docs/research/M2_RESULTS_REVIEW.md): verified validation-only CPU-primary comparisons, learning-curve review and M3 handoff.
+
+
+Current experiment: [above-90% pretrained baseline improvement](docs/research/BASELINE_IMPROVEMENT.md). The retained-parent M2 comparisons, CPU/CUDA profiles and M3 handoff are complete.
+
+
+[Simple baseline results in Markdown](docs/research/BASELINE_RESULTS.md) summarizes the retained models, pruning accuracy, latency and training settings.
